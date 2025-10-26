@@ -1,42 +1,174 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+/* ========= Theme Tokens ========= */
+:root {
+  --gantt-bg: #ffffff;
+  --gantt-grid-bg: #fafafa;
+  --gantt-scale-bg: #f5f7fb;
+  --gantt-scale-text: #4a5568;
+  --gantt-text: #2d3748;
+  --gantt-row-hover: #f0f4ff;
+  --gantt-today-bg: #fff5cc;
+  --gantt-weekend-bg: #f7fafc;
+  --gantt-bar: #4f46e5; /* indigo-600 */
+  --gantt-bar-progress: #22c55e; /* green-500 */
+  --gantt-bar-critical: #ef4444; /* red-500 */
+  --gantt-link: #64748b; /* slate-500 */
+  --gantt-tooltip-bg: #111827;
+  --gantt-tooltip-text: #f9fafb;
+  --gantt-border: #e5e7eb;
+  --gantt-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  --gantt-radius: 8px;
+  --gantt-font:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue',
+    Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* 深色主題（外層容器加 .gantt--dark 即可切換） */
+.gantt--dark {
+  --gantt-bg: #0b1020;
+  --gantt-grid-bg: #0e1428;
+  --gantt-scale-bg: #121a33;
+  --gantt-scale-text: #b6c2ff;
+  --gantt-text: #dbe4ff;
+  --gantt-row-hover: #1a2447;
+  --gantt-today-bg: #1a2b4d;
+  --gantt-weekend-bg: #0f1833;
+  --gantt-bar: #7c93ff;
+  --gantt-bar-progress: #59f3a6;
+  --gantt-bar-critical: #ff6b6b;
+  --gantt-link: #88a2ff;
+  --gantt-tooltip-bg: #0b1020;
+  --gantt-tooltip-text: #e6ecff;
+  --gantt-border: #1f2a4d;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ========= Base ========= */
+.gantt_container,
+.gantt_container * {
+  font-family: var(--gantt-font);
+}
+
+.gantt_container {
+  background: var(--gantt-bg);
+  border: 1px solid var(--gantt-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Grid / Data Area 背景 */
+.gantt_grid,
+.gantt_data_area {
+  background: var(--gantt-grid-bg);
+}
+
+/* ========= Scale（時間軸） ========= */
+.gantt_scale_line,
+.gantt_scale_cell {
+  background: var(--gantt-scale-bg) !important;
+  color: var(--gantt-scale-text);
+  border-color: var(--gantt-border);
+  font-weight: 600;
+}
+
+.gantt_scale_cell {
+  letter-spacing: 0.02em;
+}
+
+/* 週末與今天的高亮（會配合 TSX 的 template class） */
+.gantt_scale_cell.weekend,
+.gantt_task_cell.weekend {
+  background: var(--gantt-weekend-bg) !important;
+}
+
+.gantt_scale_cell.today,
+.gantt_task_cell.today {
+  background: var(--gantt-today-bg) !important;
+}
+
+/* ========= Rows ========= */
+.gantt_row,
+.gantt_task_row {
+  border-color: var(--gantt-border);
+}
+
+.gantt_task_row:hover,
+.gantt_row:hover {
+  background: var(--gantt-row-hover) !important;
+}
+
+/* ========= Bars（任務條） ========= */
+.gantt_task_line {
+  background: var(--gantt-bar) !important;
+  border: none !important;
+  border-radius: var(--gantt-radius);
+  box-shadow: var(--gantt-shadow);
+  opacity: 0.95;
+}
+
+.gantt_task_line.gantt_critical {
+  background: var(--gantt-bar-critical) !important;
+}
+
+.gantt_task_progress {
+  background: var(--gantt-bar-progress) !important;
+  border-radius: var(--gantt-radius);
+  opacity: 0.95;
+}
+
+/* 任務文字（條內/條外） */
+.gantt_task_content {
+  color: #000000;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ========= Links（箭頭/連線） ========= */
+.gantt_line_wrapper .gantt_line {
+  stroke: var(--gantt-link) !important;
+}
+.gantt_link_arrow {
+  border-left-color: var(--gantt-link) !important;
+}
+
+/* ========= Grid Columns ========= */
+.gantt_grid_scale .gantt_grid_head_cell {
+  color: var(--gantt-scale-text);
+  font-weight: 700;
+  border-color: var(--gantt-border);
+}
+.gantt_grid_data .gantt_cell {
+  color: var(--gantt-text);
+}
+
+/* ========= Tooltip ========= */
+.gantt_tooltip {
+  background: var(--gantt-tooltip-bg);
+  color: var(--gantt-tooltip-text);
+  border: 1px solid var(--gantt-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  box-shadow: var(--gantt-shadow);
+}
+
+/* ========= Scrollbar（WebKit系） ========= */
+.gantt_container ::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.gantt_container ::-webkit-scrollbar-thumb {
+  background: var(--gantt-border);
+  border-radius: 10px;
+}
+.gantt_container ::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+.today_cell {
+  background-color: rgba(255, 0, 0, 0.2);
+}
+
+/* ========= 小螢幕優化 ========= */
+@media (max-width: 900px) {
+  .gantt_task_content {
+    font-size: 12px;
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
